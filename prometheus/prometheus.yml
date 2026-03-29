@@ -1,0 +1,17 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - "2a00:23c8:f508:aa01:14bc:14f1:c577:5e07:9093" 
+rule_files:
+  - alertrules.yml
+
+scrape_configs:
+- job_name: 'Host'
+  file_sd_configs:
+  - files:
+    - 'targets.json'
