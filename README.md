@@ -2,9 +2,9 @@
 
 > **Project Walkthrough Video:** [Watch the full walkthrough here](https://cap.link/cwcdbbetzgpqjfx)
 
-This folder contains the Terraform part of a project I built to demonstrate my DevOps knowledge. I am an AWS Certified Cloud Practitioner and will be taking the Terraform Certified Associate and AWS Certified Solutions Architect certifcations soon.
+This repository contains a full DevOps project I built to demonstrate my skills with Terraform, Prometheus, and Alertmanager. I am an AWS Certified Cloud Practitioner and will be taking the Terraform Certified Associate and AWS Certified Solutions Architect certifications soon.
 
-The project deploys an EC2 instance, bootstraps it with a basic Flask pizza ordering app (as the main application), and runs an observability stack (Prometheus, Grafana, Alertmanager) to monitor and alert on system behavior.
+The project deploys an EC2 instance, bootstraps it post-launch with a basic Flask pizza ordering app (as the main application), and runs an observability stack (Prometheus, Grafana, Alertmanager) to monitor and alert on system behavior.
 
 The goal is to demonstrate practical skills across provisioning, automation, monitoring, and troubleshooting in a real cloud web application setup.
 
@@ -30,10 +30,12 @@ It is used as a lightweight service to generate traffic and make monitoring/aler
 
 ## Repository Structure (this module)
 
-- `prometheus-stack/`: root Terraform stack for AWS provider + module wiring
-- `modules/ec2/`: EC2 instance definition and `user-data.sh` bootstrap script
-- `modules/security-group/`: dynamic ingress/egress security group rules
-- `vars/ec2.tfvars`: environment-specific values (region, ports, subnet, key name, etc.)
+- `terraform-aws/prometheus-stack/`: Terraform root directory (run `terraform init/plan/apply` here); wires AWS provider, EC2, security group module, and optional ALB.
+- `terraform-aws/modules/ec2/`: EC2 module and `user-data.sh` bootstrap script that installs dependencies and deploys the Flask demo app on the instance.
+- `terraform-aws/modules/security-group/`: reusable ingress/egress security group rules used by the Terraform stack.
+- `terraform-aws/vars/ec2.tfvars`: environment-specific values (region, subnet, ports, key pair, ALB toggles, and related settings) to edit before apply.
+- `prometheus/` and `alertmanager/`: Prometheus scrape config, alert rules, targets, and Alertmanager routing config for observability.
+- `docker-compose.yml` and `Makefile`: local commands to run/update the observability stack and refresh target discovery when your public IP changes.
 
 ## Prerequisites
 
